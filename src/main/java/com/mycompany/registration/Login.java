@@ -41,16 +41,22 @@ public class Login {
     public String registerUser(){
        StringBuilder response = new StringBuilder(); 
      if (!checkUserName()){
-         return "Username is not correctly formatted";
+         return "Username is not correctly formatted, please ensure that your username contains an underscore and is more than 5 characters in length.";
          
      }else {
-         response.append("Password successfully captured");
+         response.append("Username successfully captured.\n");
+     }
+     if (!checkPasswordComplexity()){
+         return "Password is not correctly formatted, please ensure that the password contains at least 8 characters, a capital letter, a number, and aspecial character";
+         
+     }else {
+         response.append("Password successfully captured.\n");
      }
      
      if (checkCellPhoneNumber()){
          response.append("Cellphone number successfully registered");
      }else{
-         response.append("CEllphone number incorrectly formatted");
+         response.append("Cellphone number incorrectly formatted or does not contain international code.");
      }
      return response.toString();
     }
