@@ -23,43 +23,36 @@ public class Registration {
         System.out.println(login.registerUser());
         
       //ensure valid username and password
-      while (!login.checkUserName() || !login.checkPasswordComplexity()){
-        System.out.println("Try to register again!!!1");
-         System.out.print("Enter your first name: ");
-        login.firstName = scanner.next();
-        System.out.print("Enter your last name: ");
-        login.lastName = scanner.next();
-        System.out.print("Enter Username: ");
-        login.userName = scanner.next();
-        System.out.print("Enter pasword: ");
-        login.password = scanner.next();
-        System.out.print("Enter cellphone number: ");
-        login.cellPhone = scanner.next();
-        System.out.println(login.registerUser());
-        
-    }
-      //login process
-       System.out.print("Enter Username: ");
-        login.userName = scanner.next();
-        System.out.print("Enter pasword: ");
-        login.password = scanner.next();
-        System.out.print("Enter cellphone number: ");
-        login.cellPhone = scanner.next();
-        System.out.println(login.returnLoginStatus());
-      
-        while (!login.loginUser()){
-        System.out.println("Try to login again.........");
+      while (!login.checkUserName() || !login.checkPasswordComplexity()) {
+            System.out.println("Try to register again!!!!!");
+            System.out.print("Enter Username: ");
+            login.userName = scanner.next();
+            System.out.print("Enter Password: ");
+            login.password = scanner.next();
+            System.out.print("Enter cellphone number: ");
+            login.cellPhone = scanner.next();
+            System.out.println(login.registerUser());
+        }
+
+        // Login Process
+        System.out.println("Login..........");
         System.out.print("Enter Username: ");
         login.enteredUser = scanner.next();
-        System.out.print("Enter pasword: ");
+        System.out.print("Enter Password: ");
         login.enteredPass = scanner.next();
-        System.out.print("Enter cellphone number: ");
+        System.out.println("Enter cellphone number: ");
         login.enteredCell = scanner.next();
+        System.out.println(login.returnLoginStatus());
+
+        while (!login.loginUser()) {
+            System.out.println("Try to Login again ..........");
+            System.out.print("Enter Username: ");
+            login.enteredUser = scanner.next();
+            System.out.print("Enter Password: ");
+            login.enteredPass = scanner.next();
+            System.out.println("Enter cellphone number: ");
+            login.enteredCell = scanner.next();
             System.out.println(login.returnLoginStatus());
         }
-      
-      
-      
-      
     }
 }

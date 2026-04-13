@@ -16,12 +16,11 @@ public class Login {
     
     public boolean checkUserName(){
         
-        return userName !=null && userName.length() <=5 && userName.contains("_");
+        return userName !=null && userName.length() <= 5 && userName.contains("_");
     }
     
-    public boolean checkPasswordComplexity(){
-        
-        if (password == null || password.length() <= 8) return false;
+   public boolean checkPasswordComplexity() {
+        if (password == null || password.length() < 8) return false;
         
         boolean hasUpper = false , hasDigit = false , hasSpecial = false;
         
